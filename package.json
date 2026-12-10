@@ -1,0 +1,30 @@
+{
+  "name": "@kristiansic/critters",
+  "version": "0.1.1",
+  "description": "Hand-inked SVG animal avatars",
+  "license": "MIT",
+  "repository": "github:KristianSic/critters",
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "exports": {
+    "types": "./lib/critter.d.ts",
+    "default": "./lib/critter.js"
+  },
+  "files": [
+    "lib"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "build:lib": "vite build -c vite.lib.config.ts && tsc -p tsconfig.lib.json",
+    "prepublishOnly": "npm run build:lib",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "unique-names-generator": "^4.7.1",
+    "vite": "^8.4.0"
+  }
+}
